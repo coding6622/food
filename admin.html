@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت - شایان</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* CSS Variables for Luxury Theme */
+        :root {
+            /* Colors */
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #1a1a1a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent: #d4af37;
+            --accent-light: #f4e4bc;
+            --gradient-1: linear-gradient(135deg, #d4af37 0%, #f4e4bc 50%, #d4af37 100%);
+            --gradient-2: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+
+            /* Shadows */
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 5px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 30px rgba(212, 175, 55, 0.3);
+
+            /* Transitions */
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --transition-fast: all 0.2s ease;
+        }
+
+        /* Global Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-light);
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: var(--primary-bg);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0) scale(1);
+            }
+
+            33% {
+                transform: translateY(-100px) translateX(50px) scale(1.1);
+            }
+
+            66% {
+                transform: translateY(100px) translateX(-50px) scale(0.9);
+            }
+        }
+
+        /* Luxury Grid Pattern */
+        .grid-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .logo:hover::after {
+            transform: scaleX(1);
+        }
+
+        .logout-btn {
+            padding: 1rem 2rem;
+            background: var(--gradient-1);
+            color: var(--primary-bg);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            box-shadow: var(--shadow-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logout-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.8s, height 0.8s;
+        }
+
+        .logout-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 8rem 2rem 2rem;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .admin-panel h1 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .admin-tab {
+            padding: 1rem 2rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .admin-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-1);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .admin-tab:hover::before {
+            left: 0;
+        }
+
+        .admin-tab:hover {
+            color: var(--primary-bg);
+            transform: translateY(-3px);
+        }
+
+        .admin-tab.active {
+            background: var(--gradient-1);
+            color: var(--primary-bg);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 2rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.5rem;
+            background: var(--gradient-1);
+            color: var(--primary-bg);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.8s, height 0.8s;
+        }
+
+        .submit-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Food List */
+        .food-list {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .food-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            transition: var(--transition);
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .food-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-1);
+        }
+
+        .food-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .food-info h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .food-info p {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .food-price {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .food-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 100px;
+            height: 100px;
+        }
+
+        .btn-edit {
+            background: var(--warning);
+            color: var(--primary-bg);
+        }
+
+        .btn-delete {
+            background: #ff4757;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Category List */
+        .category-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .category-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-1);
+        }
+
+        .category-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-bg);
+            font-size: 1.5rem;
+        }
+
+        .category-details h4 {
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .category-details p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Icon Selector */
+        .icon-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .icon-option {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--glass-border);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .icon-option:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .icon-option.selected {
+            background: var(--gradient-1);
+            border-color: transparent;
+            color: var(--primary-bg);
+        }
+
+        /* Messages */
+        .message {
+            position: fixed;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            z-index: 3000;
+            animation: messageSlideIn 0.5s ease-out;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -30px) scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0) scale(1);
+            }
+        }
+
+        .message.success {
+            background: var(--gradient-1);
+            color: var(--primary-bg);
+        }
+
+        .message.error {
+            background: #ff4757;
+            color: white;
+        }
+
+        .message.info {
+            background: #3742fa;
+            color: white;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--gradient-1);
+            color: var(--primary-bg);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 6rem 3rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            opacity: 0.3;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .food-item,
+            .category-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .food-actions,
+            .category-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .admin-tabs {
+                flex-direction: column;
+            }
+
+            .admin-tab {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 6rem 1rem 2rem;
+            }
+
+            .admin-panel h1 {
+                font-size: 2.5rem;
+            }
+
+            .icon-selector {
+                grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            }
+
+            .icon-option {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    <div class="grid-pattern"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">شایان</a>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> خروج از پنل
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="admin-panel">
+            <h1>پنل مدیریت شایان</h1>
+
+            <div class="admin-tabs">
+                <div class="admin-tab active" onclick="showAdminTab('foods')">
+                    <i class="fas fa-utensils"></i> مدیریت غذاها
+                </div>
+                <div class="admin-tab" onclick="showAdminTab('categories')">
+                    <i class="fas fa-tags"></i> دسته‌بندی‌ها
+                </div>
+                <div class="admin-tab" onclick="showAdminTab('orders')">
+                    <i class="fas fa-receipt"></i> سفارشات
+                </div>
+                <div class="admin-tab" onclick="showAdminTab('about')">
+                    <i class="fas fa-info-circle"></i> درباره ما
+                </div>
+                <div class="admin-tab" onclick="showAdminTab('message')">
+                    <i class="fas fa-bullhorn"></i> پیام مدیر
+                </div>
+            </div>
+
+            <div id="adminContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let foods = [];
+        let categories = [];
+        let orders = [];
+        let adminMessage = "";
+        let aboutContent = "";
+
+        // Initialize Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+
+                // Random size
+                const size = Math.random() * 5 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+
+                // Random position
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+
+                // Random animation delay
+                particle.style.animationDelay = Math.random() * 20 + 's';
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Load data from localStorage or JSON file
+        async function loadData() {
+            // Try to load from localStorage first
+            const savedFoods = localStorage.getItem('foods');
+            const savedCategories = localStorage.getItem('categories');
+            const savedOrders = localStorage.getItem('orders');
+            const savedAdminMessage = localStorage.getItem('adminMessage');
+            const savedAboutContent = localStorage.getItem('aboutContent');
+
+            if (savedCategories) {
+                categories = JSON.parse(savedCategories);
+            } else {
+                // Try to load from JSON file
+                try {
+                    const response = await fetch('foods.json');
+                    const data = await response.json();
+                    categories = data.categories;
+                    foods = data.foods;
+                    adminMessage = data.adminMessage;
+                    aboutContent = data.aboutContent;
+                    localStorage.setItem('categories', JSON.stringify(categories));
+                    localStorage.setItem('foods', JSON.stringify(foods));
+                    localStorage.setItem('adminMessage', adminMessage);
+                    localStorage.setItem('aboutContent', aboutContent);
+                } catch (error) {
+                    console.error('Error loading foods.json:', error);
+                    // Use default data
+                    categories = [
+                        {
+                            id: 1,
+                            name: "غذای اصلی",
+                            icon: "fas fa-drumstick-bite",
+                            description: "غذاهای اصلی و کامل"
+                        }
+                    ];
+                    foods = [
+                        {
+                            id: 1,
+                            name: "استیک شایان ویژه",
+                            category: 1,
+                            price: 350000,
+                            description: "استیک گوشت گوسفندی با سس تری‌افل و ادویه‌های خاص شایان",
+                            image: "https://picsum.photos/seed/shayan-steak/400/300",
+                            available: true
+                        }
+                    ];
+                    adminMessage = "به شایان خوش آمدید - تجربه‌ای بی‌نظیر از طعم‌های لوکس ✨";
+                    aboutContent = "شایان با الهام از بهترین رستوران‌های جهان، تجربه‌ای منحصر به فرد از غذاهای لوکس و خدمات بی‌نقص را ارائه می‌دهد.";
+                    localStorage.setItem('categories', JSON.stringify(categories));
+                    localStorage.setItem('foods', JSON.stringify(foods));
+                    localStorage.setItem('adminMessage', adminMessage);
+                    localStorage.setItem('aboutContent', aboutContent);
+                }
+            }
+
+            if (savedFoods) foods = JSON.parse(savedFoods);
+            if (savedOrders) orders = JSON.parse(savedOrders);
+            if (savedAdminMessage) adminMessage = savedAdminMessage;
+            if (savedAboutContent) aboutContent = savedAboutContent;
+
+            showAdminTab('foods');
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('foods', JSON.stringify(foods));
+            localStorage.setItem('categories', JSON.stringify(categories));
+            localStorage.setItem('orders', JSON.stringify(orders));
+            localStorage.setItem('adminMessage', adminMessage);
+            localStorage.setItem('aboutContent', aboutContent);
+        }
+
+        // Show Admin Tab
+        function showAdminTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show tab content
+            const adminContent = document.getElementById('adminContent');
+
+            switch (tabName) {
+                case 'foods':
+                    showFoodManagement();
+                    break;
+                case 'categories':
+                    showCategoryManagement();
+                    break;
+                case 'orders':
+                    showOrderManagement();
+                    break;
+                case 'about':
+                    showAboutManagement();
+                    break;
+                case 'message':
+                    showMessageManagement();
+                    break;
+            }
+        }
+
+        // Show Food Management
+        function showFoodManagement() {
+            const adminContent = document.getElementById('adminContent');
+            adminContent.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; flex-wrap: wrap; gap: 2rem;">
+                    <h3 style="font-size: 2rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif;">
+                        <i class="fas fa-utensils"></i> مدیریت غذاها
+                    </h3>
+                    <button onclick="showAddFoodForm()" style="padding: 1rem 2rem; background: var(--gradient-1); color: var(--primary-bg); border: none; border-radius: 50px; cursor: pointer; font-weight: 600; box-shadow: var(--shadow-glow);">
+                        <i class="fas fa-plus"></i> افزودن غذای جدید
+                    </button>
+                </div>
+                <div id="foodManagementList" class="food-list"></div>
+            `;
+
+            displayFoodManagementList();
+        }
+
+        // Display Food Management List
+        function displayFoodManagementList() {
+            const foodManagementList = document.getElementById('foodManagementList');
+            if (!foodManagementList) return;
+
+            foodManagementList.innerHTML = '';
+
+            if (foods.length === 0) {
+                foodManagementList.innerHTML = '<div class="empty-state"><i class="fas fa-utensils"></i><p>هیچ غذایی ثبت نشده است!</p></div>';
+                return;
+            }
+
+            foods.forEach((food, index) => {
+                const category = categories.find(c => c.id === food.category);
+                const foodItem = document.createElement('div');
+                foodItem.className = 'food-item';
+                foodItem.style.animationDelay = `${index * 0.1}s`;
+                foodItem.innerHTML = `
+                    <div class="food-info">
+                        <h4>${food.name}</h4>
+                        <p>${food.description}</p>
+                        <p class="food-price">${food.price.toLocaleString()} تومان</p>
+                        <span class="badge">${category ? category.name : 'دسته‌بندی نشده'}</span>
+                    </div>
+                    <div class="food-actions">
+                        <button class="btn btn-edit" onclick="editFood(${food.id})">
+                            <i class="fas fa-edit"></i> ویرایش
+                        </button>
+                        <button class="btn btn-delete" onclick="deleteFood(${food.id})">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </div>
+                `;
+                foodManagementList.appendChild(foodItem);
+            });
+        }
+
+        // Show Add Food Form
+        function showAddFoodForm() {
+            const adminContent = document.getElementById('adminContent');
+            adminContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h3 style="font-size: 2rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif;">
+                        <i class="fas fa-plus"></i> افزودن غذای جدید
+                    </h3>
+                </div>
+                <form onsubmit="addFood(event)">
+                    <div class="form-group">
+                        <label for="foodName">نام غذا</label>
+                        <input type="text" id="foodName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="foodCategory">دسته‌بندی</label>
+                        <select id="foodCategory" required>
+                            ${categories.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="foodPrice">قیمت</label>
+                        <input type="number" id="foodPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="foodDescription">توضیحات</label>
+                        <textarea id="foodDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="foodImage">لینک تصویر (اختیاری)</label>
+                        <input type="url" id="foodImage">
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-plus"></i> افزودن غذا
+                    </button>
+                    <button type="button" onclick="showFoodManagement()" style="width: 100%; margin-top: 1rem; padding: 1rem; background: var(--secondary-bg); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 10px; cursor: pointer;">
+                        <i class="fas fa-arrow-right"></i> بازگشت
+                    </button>
+                </form>
+            `;
+        }
+
+        // Add Food
+        function addFood(event) {
+            event.preventDefault();
+
+            const submitBtn = event.target.querySelector('.submit-btn');
+            submitBtn.innerHTML = '<span class="loading"></span> در حال افزودن...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                const newFood = {
+                    id: Date.now(),
+                    name: document.getElementById('foodName').value,
+                    category: parseInt(document.getElementById('foodCategory').value),
+                    price: parseInt(document.getElementById('foodPrice').value),
+                    description: document.getElementById('foodDescription').value,
+                    image: document.getElementById('foodImage').value || `https://picsum.photos/seed/food${Date.now()}/400/300`,
+                    available: true
+                };
+
+                foods.push(newFood);
+                saveData();
+                showMessage('غذا با موفقیت افزوده شد', 'success');
+                showFoodManagement();
+            }, 1000);
+        }
+
+        // Edit Food
+        function editFood(foodId) {
+            const food = foods.find(f => f.id === foodId);
+            const adminContent = document.getElementById('adminContent');
+            adminContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h3 style="font-size: 2rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif;">
+                        <i class="fas fa-edit"></i> ویرایش غذا
+                    </h3>
+                </div>
+                <form onsubmit="updateFood(event, ${foodId})">
+                    <div class="form-group">
+                        <label for="editFoodName">نام غذا</label>
+                        <input type="text" id="editFoodName" value="${food.name}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editFoodCategory">دسته‌بندی</label>
+                        <select id="editFoodCategory" required>
+                            ${categories.map(cat => `<option value="${cat.id}" ${cat.id === food.category ? 'selected' : ''}>${cat.name}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editFoodPrice">قیمت</label>
+                        <input type="number" id="editFoodPrice" value="${food.price}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editFoodDescription">توضیحات</label>
+                        <textarea id="editFoodDescription" rows="3" required>${food.description}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="editFoodImage">لینک تصویر</label>
+                        <input type="url" id="editFoodImage" value="${food.image}">
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i> به‌روزرسانی غذا
+                    </button>
+                    <button type="button" onclick="showFoodManagement()" style="width: 100%; margin-top: 1rem; padding: 1rem; background: var(--secondary-bg); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 10px; cursor: pointer;">
+                        <i class="fas fa-arrow-right"></i> بازگشت
+                    </button>
+                </form>
+            `;
+        }
+
+        // Update Food
+        function updateFood(event, foodId) {
+            event.preventDefault();
+
+            const submitBtn = event.target.querySelector('.submit-btn');
+            submitBtn.innerHTML = '<span class="loading"></span> در حال به‌روزرسانی...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                const foodIndex = foods.findIndex(f => f.id === foodId);
+                foods[foodIndex] = {
+                    id: foodId,
+                    name: document.getElementById('editFoodName').value,
+                    category: parseInt(document.getElementById('editFoodCategory').value),
+                    price: parseInt(document.getElementById('editFoodPrice').value),
+                    description: document.getElementById('editFoodDescription').value,
+                    image: document.getElementById('editFoodImage').value,
+                    available: true
+                };
+
+                saveData();
+                showMessage('غذا با موفقیت ویرایش شد', 'success');
+                showFoodManagement();
+            }, 1000);
+        }
+
+        // Delete Food
+        function deleteFood(foodId) {
+            if (confirm('آیا از حذف این غذا مطمئن هستید؟')) {
+                foods = foods.filter(f => f.id !== foodId);
+                saveData();
+                showMessage('غذا با موفقیت حذف شد', 'success');
+                displayFoodManagementList();
+            }
+        }
+
+        // Show Category Management
+        function showCategoryManagement() {
+            const adminContent = document.getElementById('adminContent');
+            adminContent.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; flex-wrap: wrap; gap: 2rem;">
+                    <h3 style="font-size: 2rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif;">
+                        <i class="fas fa-tags"></i> مدیریت دسته‌بندی‌ها
+                    </h3>
+                    <button onclick="showAddCategoryForm()" style="padding: 1rem 2rem; background: var(--gradient-1); color: var(--primary-bg); border: none; border-radius: 50px; cursor: pointer; font-weight: 600; box-shadow: var(--shadow-glow);">
+                        <i class="fas fa-plus"></i> افزودن دسته‌بندی
+                    </button>
+                </div>
+                <div id="categoryManagementList" class="category-list"></div>
+            `;
+
+            displayCategoryManagementList();
+        }
+
+        // Display Category Management List
+        function displayCategoryManagementList() {
+            const categoryManagementList = document.getElementById('categoryManagementList');
+            if (!categoryManagementList) return;
+
+            categoryManagementList.innerHTML = '';
+
+            categories.forEach((category, index) => {
+                const categoryItem = document.createElement('div');
+                categoryItem.className = 'category-item';
+                categoryItem.style.animationDelay = `${index * 0.1}s`;
+                categoryItem.innerHTML = `
+                    <div class="category-info">
+                        <div class="category-icon">
+                            <i class="${category.icon}"></i>
+                        </div>
+                        <div class="category-details">
+                            <h4>${category.name}</h4>
+                            <p>${category.description}</p>
+                        </div>
+                    </div>
+                    <div class="food-actions">
+                        <button class="btn btn-edit" onclick="editCategory(${category.id})">
+                            <i class="fas fa-edit"></i> ویرایش
+                        </button>
+                        <button class="btn btn-delete" onclick="deleteCategory(${category.id})">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </div>
+                `;
+                categoryManagementList.appendChild(categoryItem);
+            });
+        }
+
+        // Show Add Category Form
+        function showAddCategoryForm() {
+            const adminContent = document.getElementById('adminContent');
+            adminContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h3 style="font-size: 2rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif;">
+                        <i class="fas fa-plus"></i> افزودن دسته‌بندی جدید
+                    </h3>
+                </div>
+                <form onsubmit="addCategory(event)">
+                    <div class="form-group">
+                        <label for="categoryName">نام دسته‌بندی</label>
+                        <input type="text" id="categoryName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryDescription">توضیحات</label>
+                        <input type="text" id="categoryDescription" required>
+                    </div>
+                    <div class="form-group">
+                        <label>انتخاب آیکون</label>
+                        <div class="icon-selector" id="iconSelector">
+                            <div class="icon-option" data-icon="fas fa-drumstick-bite" onclick="selectIcon(this)">
+                                <i class="fas fa-drumstick-bite"></i>
+                            </div>
+                            <div class="icon-option" data-icon="fas fa-leaf" onclick="selectIcon(this)">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="icon-option" data-icon="fas fa-ice-cream" onclick="selectIcon(this)">
+                                <i class="fas fa-ice-cream"></i>
+                            </div>
+                            <div class="icon-option" data-icon="fas fa-cocktail" onclick="selectIcon(this)">
+                                <i class="fas fa-cocktail"></i>
+                            </div>
+                            <div class="icon-option" data-icon="fas fa-seedling" onclick="selectIcon(this)">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="icon-option" data-icon="fas fa-pizza-slice" onclick="selectIcon(this)">
+                                <i class="fas fa-pizza-slice"></i>
+                            </div>
+                            <div class="icon-option" data-icon="fas fa-hamburger" onclick="selectIcon(this)">
+                                <i class="fas fa-hamburger"></i>
+                            </div>
+                            <div class="icon-option" data-icon="fas fa-coffee" onclick="selectIcon(this)">
+                                <i class="fas fa-coffee"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-plus"></i> افزودن دسته‌بندی
+                    </button>
+                    <button type="button" onclick="showCategoryManagement()" style="width: 100%; margin-top: 1rem; padding: 1rem; background: var(--secondary-bg); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 10px; cursor: pointer;">
+                        <i class="fas fa-arrow-right"></i> بازگشت
+                    </button>
+                </form>
+            `;
+
+            // Select first icon by default
+            document.querySelector('.icon-option').classList.add('selected');
+        }
+
+        // Select Icon
+        function selectIcon(element) {
+            document.querySelectorAll('.icon-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+
+        // Add Category
+        function addCategory(event) {
+            event.preventDefault();
+
+            const selectedIcon = document.querySelector('.icon-option.selected');
+            const icon = selectedIcon ? selectedIcon.dataset.icon : 'fas fa-tag';
+
+            const newCategory = {
+                id: Date.now(),
+                name: document.getElementById('categoryName').value,
+                icon: icon,
+                description: document.getElementById('categoryDescription').value
+            };
+
+            categories.push(newCategory);
+            saveData();
+            showMessage('دسته‌بندی با موفقیت افزوده شد', 'success');
+            showCategoryManagement();
+        }
+
+        // Edit Category
+        function editCategory(categoryId) {
+            const category = categories.find(c => c.id === categoryId);
+            const adminContent = document.getElementById('adminContent');
+            adminContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h3 style="font-size: 2rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif;">
+                        <i class="fas fa-edit"></i> ویرایش دسته‌بندی
+                    </h3>
+                </div>
+                <form onsubmit="updateCategory(event, ${categoryId})">
+                    <div class="form-group">
+                        <label for="editCategoryName">نام دسته‌بندی</label>
+                        <input type="text" id="editCategoryName" value="${category.name}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCategoryDescription">توضیحات</label>
+                        <input type="text" id="editCategoryDescription" value="${category.description}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>انتخاب آیکون</label>
+                        <div class="icon-selector" id="iconSelector">
+                            <div class="icon-option ${category.icon === 'fas fa-drumstick-bite' ? 'selected' : ''}" data-icon="fas fa-drumstick-bite" onclick="selectIcon(this)">
+                                <i class="fas fa-drumstick-bite"></i>
+                            </div>
+                            <div class="icon-option ${category.icon === 'fas fa-leaf' ? 'selected' : ''}" data-icon="fas fa-leaf" onclick="selectIcon(this)">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="icon-option ${category.icon === 'fas fa-ice-cream' ? 'selected' : ''}" data-icon="fas fa-ice-cream" onclick="selectIcon(this)">
+                                <i class="fas fa-ice-cream"></i>
+                            </div>
+                            <div class="icon-option ${category.icon === 'fas fa-cocktail' ? 'selected' : ''}" data-icon="fas fa-cocktail" onclick="selectIcon(this)">
+                                <i class="fas fa-cocktail"></i>
+                            </div>
+                            <div class="icon-option ${category.icon === 'fas fa-seedling' ? 'selected' : ''}" data-icon="fas fa-seedling" onclick="selectIcon(this)">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="icon-option ${category.icon === 'fas fa-pizza-slice' ? 'selected' : ''}" data-icon="fas fa-pizza-slice" onclick="selectIcon(this)">
+                                <i class="fas fa-pizza-slice"></i>
+                            </div>
+                            <div class="icon-option ${category.icon === 'fas fa-hamburger' ? 'selected' : ''}" data-icon="fas fa-hamburger" onclick="selectIcon(this)">
+                                <i class="fas fa-hamburger"></i>
+                            </div>
+                            <div class="icon-option ${category.icon === 'fas fa-coffee' ? 'selected' : ''}" data-icon="fas fa-coffee" onclick="selectIcon(this)">
+                                <i class="fas fa-coffee"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i> به‌روزرسانی دسته‌بندی
+                    </button>
+                    <button type="button" onclick="showCategoryManagement()" style="width: 100%; margin-top: 1rem; padding: 1rem; background: var(--secondary-bg); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 10px; cursor: pointer;">
+                        <i class="fas fa-arrow-right"></i> بازگشت
+                    </button>
+                </form>
+            `;
+        }
+
+        // Update Category
+        function updateCategory(event, categoryId) {
+            event.preventDefault();
+
+            const selectedIcon = document.querySelector('.icon-option.selected');
+            const icon = selectedIcon ? selectedIcon.dataset.icon : 'fas fa-tag';
+
+            const categoryIndex = categories.findIndex(c => c.id === categoryId);
+            categories[categoryIndex] = {
+                id: categoryId,
+                name: document.getElementById('editCategoryName').value,
+                icon: icon,
+                description: document.getElementById('editCategoryDescription').value
+            };
+
+            saveData();
+            showMessage('دسته‌بندی با موفقیت ویرایش شد', 'success');
+            showCategoryManagement();
+        }
+
+        // Delete Category
+        function deleteCategory(categoryId) {
+            // Check if category has foods
+            const hasFoods = foods.some(food => food.category === categoryId);
+
+            if (hasFoods) {
+                showMessage('این دسته‌بندی دارای غذا است و قابل حذف نیست', 'error');
+                return;
+            }
+
+            if (confirm('آیا از حذف این دسته‌بندی مطمئن هستید؟')) {
+                categories = categories.filter(c => c.id !== categoryId);
+                saveData();
+                showMessage('دسته‌بندی با موفقیت حذف شد', 'success');
+                displayCategoryManagementList();
+            }
+        }
+
+        // Show Order Management
+        function showOrderManagement() {
+            const adminContent = document.getElementById('adminContent');
+            adminContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h3 style="font-size: 2rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif;">
+                        <i class="fas fa-receipt"></i> مدیریت سفارشات
+                    </h3>
+                </div>
+                <div id="ordersList" class="food-list"></div>
+            `;
+
+            displayOrdersList();
+        }
+
+        // Display Orders List
+        function displayOrdersList() {
+            const ordersList = document.getElementById('ordersList');
+            if (!ordersList) return;
+
+            if (orders.length === 0) {
+                ordersList.innerHTML = '<div class="empty-state"><i class="fas fa-receipt"></i><p>هیچ سفارشی ثبت نشده است!</p></div>';
+                return;
+            }
+
+            ordersList.innerHTML = '';
+
+            orders.forEach((order, index) => {
+                const orderItem = document.createElement('div');
+                orderItem.className = 'food-item';
+                orderItem.style.animationDelay = `${index * 0.1}s`;
+                orderItem.innerHTML = `
+                    <div>
+                        <h4 style="color: var(--accent); margin-bottom: 1rem; font-size: 1.5rem; font-weight: 700;">
+                            <i class="fas fa-receipt"></i> سفارش #${order.id}
+                        </h4>
+                        <p><strong>مشتری:</strong> ${order.name}</p>
+                        <p><strong>موبایل:</strong> ${order.phone}</p>
+                        <p><strong>نوع:</strong> ${order.type === 'online' ? 'آنلاین' : 'حضوری'}</p>
+                        ${order.address ? `<p><strong>آدرس:</strong> ${order.address}</p>` : ''}
+                        ${order.tableNumber ? `<p><strong>میز:</strong> ${order.tableNumber}</p>` : ''}
+                        <p><strong>تاریخ:</strong> ${order.date}</p>
+                        <p class="food-price">مبلغ کل: ${order.total.toLocaleString()} تومان</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-delete" onclick="deleteOrder(${order.id})">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </div>
+                `;
+                ordersList.appendChild(orderItem);
+            });
+        }
+
+        // Delete Order
+        function deleteOrder(orderId) {
+            if (confirm('آیا از حذف این سفارش مطمئن هستید؟')) {
+                orders = orders.filter(o => o.id !== orderId);
+                saveData();
+                showMessage('سفارش با موفقیت حذف شد', 'success');
+                displayOrdersList();
+            }
+        }
+
+        // Show About Management
+        function showAboutManagement() {
+            const adminContent = document.getElementById('adminContent');
+            adminContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h3 style="font-size: 2rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif;">
+                        <i class="fas fa-info-circle"></i> ویرایش بخش درباره ما
+                    </h3>
+                </div>
+                <form onsubmit="updateAboutContent(event)">
+                    <div class="form-group">
+                        <label for="aboutTextarea">متن درباره ما</label>
+                        <textarea id="aboutTextarea" rows="6" required>${aboutContent}</textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i> به‌روزرسانی
+                    </button>
+                </form>
+            `;
+        }
+
+        // Update About Content
+        function updateAboutContent(event) {
+            event.preventDefault();
+
+            const submitBtn = event.target.querySelector('.submit-btn');
+            submitBtn.innerHTML = '<span class="loading"></span> در حال به‌روزرسانی...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                aboutContent = document.getElementById('aboutTextarea').value;
+                saveData();
+                showMessage('بخش درباره ما با موفقیت ویرایش شد', 'success');
+                submitBtn.innerHTML = '<i class="fas fa-save"></i> به‌روزرسانی';
+                submitBtn.disabled = false;
+            }, 1000);
+        }
+
+        // Show Message Management
+        function showMessageManagement() {
+            const adminContent = document.getElementById('adminContent');
+            adminContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h3 style="font-size: 2rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif;">
+                        <i class="fas fa-bullhorn"></i> ارسال پیام مدیر
+                    </h3>
+                </div>
+                <form onsubmit="updateAdminMessage(event)">
+                    <div class="form-group">
+                        <label for="adminMessageInput">پیام برای نمایش در صفحه اصلی</label>
+                        <textarea id="adminMessageInput" rows="3" required>${adminMessage}</textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> ارسال پیام
+                    </button>
+                </form>
+            `;
+        }
+
+        // Update Admin Message
+        function updateAdminMessage(event) {
+            event.preventDefault();
+
+            const submitBtn = event.target.querySelector('.submit-btn');
+            submitBtn.innerHTML = '<span class="loading"></span> در حال ارسال...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                adminMessage = document.getElementById('adminMessageInput').value;
+                saveData();
+                showMessage('پیام مدیر با موفقیت به‌روزرسانی شد', 'success');
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> ارسال پیام';
+                submitBtn.disabled = false;
+            }, 1000);
+        }
+
+        // Show Message
+        function showMessage(text, type) {
+            const message = document.createElement('div');
+            message.className = `message ${type}`;
+            message.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i> ${text}`;
+
+            document.body.appendChild(message);
+
+            setTimeout(() => {
+                message.style.animation = 'messageSlideIn 0.5s ease-out reverse';
+                setTimeout(() => {
+                    message.remove();
+                }, 500);
+            }, 3000);
+        }
+
+        // Logout
+        function logout() {
+            window.location.href = 'index.html';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function () {
+            createParticles();
+            loadData();
+        });
+    </script>
+</body>
+
+</html>

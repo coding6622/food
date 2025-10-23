@@ -1,0 +1,92 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "غذای اصلی",
+      "icon": "f",
+      "description": "غذاهای اصلی و کامل"
+    },
+    {
+      "id": 2,
+      "name": "پیش‌غذا",
+      "icon": "",
+      "description": "پیش‌غذاهای سبک و خوشمزه"
+    },
+    {
+      "id": 3,
+      "name": "دسر",
+      "icon": "fas --",
+      "description": "دسرهای شیرین و لذیذ"
+    },
+    {
+      "id": 4,
+      "name": "نوشیدنی",
+      "icon": "fas -",
+      "description": "نوشیدنی‌های سرد و گرم"
+    },
+    {
+      "id": 5,
+      "name": "سالاد",
+      "icon": " -",
+      "description": "سالادهای تازه و سالم"
+    }
+  ],
+  "foods": [
+    {
+      "id": 1,
+      "name": "استیک شایان ویژه",
+      "category": 1,
+      "price": 350000,
+      "description": "استیک گوشت گوسفندی با سس تری‌افل و ادویه‌های خاص شایان",
+      "image": "",
+      "available": true
+    },
+    {
+      "id": 2,
+      "name": "پاستا تری‌افل شایان",
+      "category": 1,
+      "price": 280000,
+      "description": "پاستا با سس تری‌افل اصیل و پنیر پارمزان",
+      "image": "",
+      "available": true
+    },
+    {
+      "id": 3,
+      "name": "سالاد سزار شایان",
+      "category": 5,
+      "price": 180000,
+      "description": "سالاد سزار با سس مخصوص و نان کروتان",
+      "image": "",
+      "available": true
+    },
+    {
+      "id": 4,
+      "name": "سوپ قارچ",
+      "category": 2,
+      "price": 150000,
+      "description": "سوپ قارچ خامه‌ای با گیاهان معطر",
+      "image": "",
+      "available": true
+    },
+    {
+      "id": 5,
+      "name": "دسر ",
+      "category": 3,
+      "price": 120000,
+      "description": "دسر اختصاصی ",
+      "image": "",
+      "available": true
+    },
+    {
+      "id": 6,
+      "name": "قهوه اسپرسو ",
+      "category": 4,
+      "price": 80000,
+      "description": "اسپرسو با دانه‌های قهوه عربیکا",
+      "image": "",
+      "available": true
+    }
+  ],
+  "adminMessage": "به shayan878 خوش آمدید - این سایت نمونه کار و نمایشی هسته",
+  "aboutContent": "خوش امدید"
+}
